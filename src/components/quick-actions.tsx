@@ -1,6 +1,5 @@
-import { Text, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { router } from 'expo-router'
-import Animated, { ZoomIn } from 'react-native-reanimated'
 import { Icon } from './ui'
 import { C } from './theme'
 import { PressableScale } from './motion'
@@ -9,15 +8,19 @@ const actions: [string, string, string][] = [['receipt', 'Pay bills', '/payments
 
 export function QuickActions() {
   return (
-    <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-      {actions.map(([ic, label, href], i) => (
-        <PressableScale key={label} scaleTo={0.9} onPress={() => router.push(href as never)} style={{ alignItems: 'center', gap: 6, width: 76 }}>
-          <Animated.View entering={ZoomIn.delay(250 + i * 70).springify().damping(14)} style={{ width: 58, height: 58, borderRadius: 29, backgroundColor: C.surface, alignItems: 'center', justifyContent: 'center', shadowColor: '#1C1410', shadowOpacity: 0.06, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } }}>
-            <Icon name={ic} size={22} color={C.ink} />
-          </Animated.View>
-          <Text style={{ fontSize: 12, fontWeight: '500', color: C.ink }}>{label}</Text>
+    <View style={{ flexDirection: 'row', gap: 8 }}>
+      {actions.map(([ic, label, href]) => (
+        <PressableScale key={label} scaleTo={0.94} onPress={() => router.push(href as never)} accessibilityRole="button" style={st.tile}>
+          <View style={st.icon}><Icon name={ic} size={16} color={C.ink} /></View>
+          <Text numberOfLines={1} style={st.label}>{label}</Text>
         </PressableScale>
       ))}
     </View>
   )
 }
+
+const st = StyleSheet.create({
+  tile: { flex: 1, paddingVertical: 14, borderRadius: 18, backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, alignItems: 'center', gap: 8 },
+  icon: { width: 36, height: 36, borderRadius: 18, backgroundColor: C.surfaceAlt, alignItems: 'center', justifyContent: 'center' },
+  label: { fontSize: 11.5, fontWeight: '500', color: C.ink },
+})

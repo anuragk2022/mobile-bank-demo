@@ -1,14 +1,19 @@
-import { View } from 'react-native'
+import { Text, View } from 'react-native'
 import { router } from 'expo-router'
 import * as D from '@/lib/data'
-import { Card, Link, TxRow } from './ui'
+import { Link, TxRow } from './ui'
+import { C } from './theme'
 
-export function RecentActivity({ transactions = D.transactions.slice(0, 5) }: { transactions?: D.Transaction[] }) {
+export function RecentActivity({ transactions = D.transactions.slice(0, 5), title = 'Recent activity' }: { transactions?: D.Transaction[]; title?: string }) {
   return (
-    <Card title="Recent activity" action={<Link onPress={() => router.push('/activity')}>View all</Link>} padded={false}>
-      <View style={{ paddingHorizontal: 16, paddingBottom: 4 }}>
+    <View style={{ gap: 8 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 12 }}>
+        <Text style={{ flex: 1, fontSize: 18, fontWeight: '600', letterSpacing: -0.4, color: C.ink }}>{title}</Text>
+        <Link onPress={() => router.push('/activity')}>View all</Link>
+      </View>
+      <View style={{ backgroundColor: C.surface, borderRadius: 20, borderWidth: 1, borderColor: C.line, paddingHorizontal: 16 }}>
         {transactions.map((t, i) => <TxRow key={t.id} t={t} last={i === transactions.length - 1} />)}
       </View>
-    </Card>
+    </View>
   )
 }
