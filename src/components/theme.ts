@@ -17,6 +17,11 @@ export const C = {
   peach: '#FF9A76',
   green: '#2F9E5B',
   greenSoft: 'rgba(47,158,91,0.10)',
+  // On the dark ink band
+  greenOnInk: '#6FD39A',
+  redOnInk: '#F59595',
+  inkText: 'rgba(255,255,255,0.6)',
+  inkFill: 'rgba(255,255,255,0.08)',
   red: '#D93A40',
   amber: '#B7791F',
   amberSoft: '#FDF3E1',

@@ -38,8 +38,8 @@ export function BalanceCard({ hidden: hiddenProp, onToggleHidden }: { hidden?: b
         <Text style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.6)' }}><Text style={{ color: '#6FD39A', fontWeight: '600' }}>↗ 4.2%</Text>  this month · {D.accounts.length} accounts</Text>
       </View>
       <View style={{ flexDirection: 'row', gap: 10 }}>
-        <Button label="Send money" icon="arrowUp" variant="ghost" style={{ flex: 1, height: 46, borderColor: '#fff' }} onPress={() => router.push('/payments')} />
         <Button label="Request" icon="arrowDown" variant="ghost" style={{ flex: 1, height: 46, backgroundColor: 'rgba(255,255,255,0.12)', borderColor: 'rgba(255,255,255,0.35)' }} color="#fff" onPress={() => router.push('/payments')} />
+        <Button label="Send money" icon="arrowUp" variant="ghost" style={{ flex: 1, height: 46, borderColor: '#fff' }} onPress={() => router.push('/payments')} />
       </View>
     </View>
   )
